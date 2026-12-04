@@ -1,1 +1,7 @@
 # rust file	package	upstream path	reference
+crates/pinky/src/lib.rs	lorenzo/pinky	src/pinky.php	e1b1bdb2c132b8a7ba32bca64d2443f646ddbd17
+crates/pinky/src/lib.rs	lorenzo/pinky	src/inky.xsl	e1b1bdb2c132b8a7ba32bca64d2443f646ddbd17
+crates/pinky/src/lib.rs	lorenzo/pinky	src/inky-center.xsl	e1b1bdb2c132b8a7ba32bca64d2443f646ddbd17
+crates/pinky/tests/pinky_test.rs	lorenzo/pinky	tests/ComponentsTest.php	e1b1bdb2c132b8a7ba32bca64d2443f646ddbd17
+crates/pinky/tests/pinky_test.rs	lorenzo/pinky	tests/GridTest.php	e1b1bdb2c132b8a7ba32bca64d2443f646ddbd17
+crates/pinky/tests/pinky_test.rs	lorenzo/pinky	tests/EncodingTest.php	e1b1bdb2c132b8a7ba32bca64d2443f646ddbd17

@@ -1,0 +1,25 @@
+[package]
+name = "php2rust-pinky"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Port of lorenzo/pinky: the Inky templating language to HTML, on libxml2's HTML parser and serializer"
+# The integration tests build as one binary (tests/main.rs) instead of one
+# per file: one link and one set of build artifacts.
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"
+
+[dependencies]
+# DOMDocument::loadHTML() and saveHTML() (libxml2 2.9.14).
+php-dom-html = { workspace = true }
+
+[dev-dependencies]
+php-value = { workspace = true }
+serde_json = "1.0.154"
+
+[lints]
+workspace = true

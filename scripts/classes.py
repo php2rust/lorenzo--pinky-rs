@@ -67,7 +67,9 @@ def source_map(root: Path) -> dict[str, dict[str, list[str]]]:
     """Package -> upstream path -> Rust files, from parity/sources.tsv."""
     result: dict[str, dict[str, list[str]]] = {}
     for rust, package, path, *_ in read_tsv(root / "parity/sources.tsv"):
-        if is_test_path(path):
+        # The manifests list PHP files; other sources a module names
+        # (pinky's XSL stylesheets) are in sources.tsv only.
+        if is_test_path(path) or not path.endswith(".php"):
             continue
         files = result.setdefault(package, {}).setdefault(path, [])
         if rust not in files:
