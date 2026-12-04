@@ -5,8 +5,8 @@
 //! Upstream: lorenzo/pinky tests/ComponentsTest.php tests/GridTest.php tests/EncodingTest.php
 
 use php_dom_html as html;
+use php2rust_pinky as pinky;
 use serde_json::Value as Json;
-use twig_inky_extra::pinky;
 
 use crate::{bytes, data};
 
@@ -19,13 +19,15 @@ fn differences(cases: &[Json], id: impl Fn(usize, &Json) -> String) -> Vec<Strin
     let mut failures = Vec::new();
     for (i, case) in cases.iter().enumerate() {
         let source = bytes(&case["source"]);
-        let (parsed, output) = match pinky::load_template_string(&source) {
-            Ok(doc) => (
-                html::save_html(&doc, true).unwrap(),
-                html::save_html(&pinky::transform_dom(&doc), false).unwrap(),
-            ),
-            Err(_) => (b"error".to_vec(), b"error".to_vec()),
-        };
+        let (parsed, output) = pinky::load_template_string(&source).map_or_else(
+            |_| (b"error".to_vec(), b"error".to_vec()),
+            |doc| {
+                (
+                    html::save_html(&doc, true).unwrap(),
+                    html::save_html(&pinky::transform_dom(&doc), false).unwrap(),
+                )
+            },
+        );
         for (what, got) in [("parsed", parsed), ("output", output)] {
             let Some(expected) = case.get(what) else {
                 continue;

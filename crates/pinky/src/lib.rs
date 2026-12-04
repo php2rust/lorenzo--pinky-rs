@@ -4,7 +4,7 @@
 //! `mb_encode_numericentity()`) and runs two XSL stylesheets over it with
 //! libxslt: `inky-center.xsl` (the children of `<center>`), then
 //! `inky.xsl` (the components). Each stylesheet's templates are Rust
-//! functions here, over the tree of [`crate::html`]; XSLT's processing
+//! functions here, over the tree of [`php_dom_html`]; XSLT's processing
 //! model is kept where the output depends on it: templates see the
 //! position of a node among the nodes `xsl:apply-templates` selected
 //! (attributes before children for `node()|@*`), `xsl:attribute` and
@@ -16,6 +16,7 @@
 
 use std::mem;
 
+pub use php_dom_html;
 use php_dom_html::{self as html, Attribute, Document, Kind, NodeId};
 
 /// `DOMDocument::loadHTML()`'s `ValueError` for an empty string.
