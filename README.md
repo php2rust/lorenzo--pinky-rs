@@ -23,7 +23,7 @@ An unofficial Rust port of [lorenzo/pinky](https://github.com/lorenzo/pinky) 1.1
 
 | Crate | Package | Ports |
 |---|---|---|
-| [`crates/pinky/`](crates/pinky) | php2rust-pinky | lorenzo/pinky: all 38 upstream tests (45 recorded documents) and 199 edge inputs, recorded from PHP 8.4.27 (`scripts/record.sh`); moved here with its history from twigphp--Twig-rs, which depends on it by git rev |
+| [`crates/pinky/`](crates/pinky) | php2rust-pinky | lorenzo/pinky: all 38 upstream tests (45 recorded documents) and 199 edge inputs, recorded from PHP 8.4.27 (`scripts/record.sh`); moved here with its history from twigphp--Twig-rs, which depends on it by git |
 
 ## Checks
 
