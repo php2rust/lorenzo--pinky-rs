@@ -11,7 +11,7 @@ or libxml2.
 
 It was written in [twigphp--Twig-rs](https://github.com/php2rust/twigphp--Twig-rs)
 for twig/inky-extra's `inky_to_html` filter, and moved here with its
-history; Twig-rs depends on it by git rev.
+history; Twig-rs depends on it by git.
 
 ```rust
 let doc = php2rust_pinky::transform_string(b"<button href=\"#\">Go</button>")?;
