@@ -19,11 +19,11 @@ they are not intended to be installed in an existing PHP application as
 package substitutes. Supported behavior is limited to each project's
 documented scope.
 
-An unofficial Rust port of [lorenzo/pinky](https://github.com/lorenzo/pinky) 1.1.0. The upstream revision is pinned in `parity/packages.tsv`; each crate's README lists its contract.
+An unofficial Rust port of [lorenzo/pinky](https://github.com/lorenzo/pinky) 1.1.0. The upstream revision is pinned in `parity/packages.tsv`; the crate's README lists its contract, and [docs/differences.md](docs/differences.md) the known differences from PHP. The old crate name forwards to the new one (`old-name/`).
 
 | Crate | Package | Ports |
 |---|---|---|
-| [`crates/pinky/`](crates/pinky) | php2rust-pinky | lorenzo/pinky: all 38 upstream tests (45 recorded documents) and 199 edge inputs, recorded from PHP 8.4.27 (`scripts/record.sh`); moved here with its history from twigphp--Twig-rs, which depends on it by git |
+| [`crates/pinky/`](crates/pinky) | php2rs-lorenzo-pinky | lorenzo/pinky: all 38 upstream tests (45 recorded documents) 199 edge inputs and 400 generated documents, recorded from PHP 8.4.27 (`scripts/record.sh`); moved here with its history from twigphp--Twig-rs, which depends on it by git |
 
 ## Checks
 

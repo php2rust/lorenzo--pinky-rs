@@ -1,10 +1,17 @@
 [package]
-name = "php2rust-pinky"
-version = "0.1.0"
+name = "php2rs-lorenzo-pinky"
+# This crate's own version, then the version of lorenzo/pinky it ports.
+version = "0.1.0+1.1.0"
 edition = "2024"
 license = "MIT"
+# Not published before the owner's decision.
 publish = false
-description = "Port of lorenzo/pinky: the Inky templating language to HTML, on libxml2's HTML parser and serializer"
+description = "Port of lorenzo/pinky to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/lorenzo--pinky-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "inky", "email", "html"]
+include = ["/src", "/README.md", "/LICENSE*", "/NOTICE*"]
 # The integration tests build as one binary (tests/main.rs) instead of one
 # per file: one link and one set of build artifacts.
 autotests = false
@@ -14,11 +21,11 @@ name = "integration"
 path = "tests/main.rs"
 
 [dependencies]
+php2rs-compatibility-tools = { workspace = true, features = ["dom-html"] }
 # DOMDocument::loadHTML() and saveHTML() (libxml2 2.9.14).
-php-dom-html = { workspace = true }
 
 [dev-dependencies]
-php-value = { workspace = true }
+php2rs-compatibility-tools = { workspace = true, features = ["value"] }
 serde_json = "1.0.154"
 
 [lints]

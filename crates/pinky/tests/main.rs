@@ -8,9 +8,11 @@
     reason = "test code; a panic is a test failure"
 )]
 
+mod functions_test;
+mod generated_test;
 mod pinky_test;
 
-use php_value::base64;
+use php2rs_compatibility_tools::value::base64;
 use serde_json::Value as Json;
 
 /// The recorded vectors (`oracle/recorders/pinky.php`).
