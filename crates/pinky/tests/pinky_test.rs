@@ -4,8 +4,8 @@
 //!
 //! Upstream: lorenzo/pinky tests/ComponentsTest.php tests/GridTest.php tests/EncodingTest.php
 
-use php_dom_html as html;
-use php2rust_pinky as pinky;
+use php2rs_compatibility_tools::dom_html as html;
+use php2rs_lorenzo_pinky as pinky;
 use serde_json::Value as Json;
 
 use crate::{bytes, data};

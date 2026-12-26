@@ -14,10 +14,11 @@
 //!
 //! Upstream: lorenzo/pinky src/pinky.php src/inky.xsl src/inky-center.xsl
 
-use std::mem;
+use std::path::Path;
+use std::{fs, mem};
 
-pub use php_dom_html;
-use php_dom_html::{self as html, Attribute, Document, Kind, NodeId};
+pub use php2rs_compatibility_tools::dom_html as php_dom_html;
+use php2rs_compatibility_tools::dom_html::{self as html, Attribute, Document, Kind, NodeId};
 
 /// `DOMDocument::loadHTML()`'s `ValueError` for an empty string.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -36,6 +37,50 @@ impl EmptySource {
 /// [`EmptySource`] for an empty string, as `loadHTML()` throws.
 pub fn transform_string(xml: &[u8]) -> Result<Document, EmptySource> {
     Ok(transform_dom(&load_template_string(xml)?))
+}
+
+/// `Pinky\transformFile($filePath)`: the transformed document of a file.
+///
+/// # Errors
+///
+/// [`EmptySource`] for an empty file, and for one that cannot be read, as
+/// `file_get_contents()` gives `false` there.
+pub fn transform_file(file_path: &Path) -> Result<Document, EmptySource> {
+    Ok(transform_dom(&load_template_file(file_path)?))
+}
+
+/// `Pinky\loadTemplateFile($filePath)`.
+///
+/// # Errors
+///
+/// As [`transform_file()`].
+pub fn load_template_file(file_path: &Path) -> Result<Document, EmptySource> {
+    load_template_string(&fs::read(file_path).unwrap_or_default())
+}
+
+/// `Pinky\transformManyFiles($files)`: each file is read when the iterator
+/// comes to it. The keys are kept.
+pub fn transform_many_files<K, P: AsRef<Path>>(
+    files: impl IntoIterator<Item = (K, P)>,
+) -> impl Iterator<Item = (K, Result<Document, EmptySource>)> {
+    files
+        .into_iter()
+        .map(|(key, file)| (key, transform_file(file.as_ref())))
+}
+
+/// `Pinky\transformManyStrings($xmls)`.
+pub fn transform_many_strings<K, S: AsRef<[u8]>>(
+    xmls: impl IntoIterator<Item = (K, S)>,
+) -> impl Iterator<Item = (K, Result<Document, EmptySource>)> {
+    xmls.into_iter()
+        .map(|(key, xml)| (key, transform_string(xml.as_ref())))
+}
+
+/// `Pinky\transformManyDocs($docs)`.
+pub fn transform_many_docs<'a, K>(
+    docs: impl IntoIterator<Item = (K, &'a Document)>,
+) -> impl Iterator<Item = (K, Document)> {
+    docs.into_iter().map(|(key, doc)| (key, transform_dom(doc)))
 }
 
 /// `Pinky\loadTemplateString($html)`: `loadHTML()` of the string with
@@ -104,19 +149,24 @@ fn number(s: &str) -> f64 {
 }
 
 /// `xsl:strip-space elements="*"`: the blank text nodes of elements go.
+/// libxslt does this below the document element only: a document that
+/// loads with more than one element at its top keeps those of the others.
 fn strip_space(mut doc: Document) -> Document {
-    for id in 0..doc.nodes.len() {
-        if matches!(doc.kind(id), Kind::Element { .. }) {
-            let children = mem::take(&mut doc.nodes[id].children);
-            let kept = children
-                .into_iter()
-                .filter(|&c| match doc.kind(c) {
-                    Kind::Text(t) | Kind::Cdata(t) => !t.bytes().all(html::is_blank),
-                    _ => true,
-                })
-                .collect();
-            doc.nodes[id].children = kept;
-        }
+    let mut elements: Vec<NodeId> = doc.document_element().into_iter().collect();
+    while let Some(id) = elements.pop() {
+        let children = mem::take(&mut doc.nodes[id].children);
+        let kept: Vec<NodeId> = children
+            .into_iter()
+            .filter(|&c| match doc.kind(c) {
+                Kind::Text(t) | Kind::Cdata(t) => !t.bytes().all(html::is_blank),
+                _ => true,
+            })
+            .collect();
+        elements.extend(
+            kept.iter()
+                .filter(|&&c| matches!(doc.kind(c), Kind::Element { .. })),
+        );
+        doc.nodes[id].children = kept;
     }
     doc
 }

@@ -4,6 +4,8 @@ This repository is the Rust port of lorenzo/pinky (https://github.com/lorenzo/pi
 
 Keep upstream MIT license and copyright notices, avoid unsafe code and publish = false until the owner decides to publish. Run `python scripts/port_check.py` before a merge: `cargo +nightly fmt --check`, clippy `-D warnings`, `cargo test --workspace --all-features`, the script tests and the sources, parity and classes checks (it reuses `dev_check.py full`), and run the Unix-only checks in a fresh Linux container when applicable.
 
+Record each difference from PHP in `docs/differences.md`.
+
 ## Binary files
 
 Never add or commit binary files. No exceptions.
