@@ -6,23 +6,32 @@ _php2rust is an independent project. It is not affiliated with, or endorsed by, 
 
 # php2rs-lorenzo-pinky
 
-A port of [lorenzo/pinky](https://github.com/lorenzo/pinky) 1.1.0, the
-Inky templating language to HTML (library name `php2rs_lorenzo_pinky`).
-lorenzo/pinky is copyright (c) José Lorenzo Rodríguez, MIT
-([LICENSE-UPSTREAM](LICENSE-UPSTREAM)); the HTML parser and
-serializer are the module `dom_html` of
-[php2rs-compatibility-tools](https://github.com/php2rust/compatibility-tools)
-(libxml2 2.9.14, MIT). Unofficial, not affiliated with or endorsed by Inky
-or libxml2.
+An unofficial Rust port of [lorenzo/pinky](https://github.com/lorenzo/pinky)
+1.1.0: the Inky email templating language to HTML.
 
-It was written in [twigphp--Twig-rs](https://github.com/php2rust/twigphp--Twig-rs)
-for twig/inky-extra's `inky_to_html` filter, and moved here with its
-history; Twig-rs depends on it by git.
+[Documentation](https://docs.rs/php2rs-lorenzo-pinky) ·
+[Source](https://github.com/php2rust/lorenzo--pinky-rs/tree/main/crates/pinky) ·
+[Original PHP package](https://github.com/lorenzo/pinky)
+
+```toml
+[dependencies]
+php2rs-lorenzo-pinky = "0.1.0"
+```
 
 ```rust
-let doc = php2rs_lorenzo_pinky::transform_string(b"<button href=\"#\">Go</button>")?;
-let html = php2rs_lorenzo_pinky::php_dom_html::save_html(&doc, false)?;
+use php2rs_lorenzo_pinky::{php_dom_html, transform_string};
+
+let document = transform_string(br##"<button href="#">Go</button>"##).expect("not empty");
+let html = php_dom_html::save_html(&document, false)?;
+assert!(String::from_utf8_lossy(&html).contains(r#"<table class="button">"#));
 ```
+
+The HTML parser and serializer are the module `dom_html` of
+[php2rs-compatibility-tools](https://github.com/php2rust/compatibility-tools)
+(libxml2 2.9.14, MIT). lorenzo/pinky is copyright (c) José Lorenzo Rodríguez.
+
+Not affiliated with or endorsed by Inky or libxml2. MIT, as the original: see
+LICENSE and LICENSE-UPSTREAM for the licenses and copyright notices.
 
 ## Backends
 

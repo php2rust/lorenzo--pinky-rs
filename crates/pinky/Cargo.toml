@@ -3,14 +3,16 @@ name = "php2rs-lorenzo-pinky"
 # This crate's own version, then the version of lorenzo/pinky it ports.
 version = "0.1.0+1.1.0"
 edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 # Not published before the owner's decision.
 publish = false
-description = "Port of lorenzo/pinky to Rust, with the behaviour of the PHP package"
+description = "Unofficial Rust port of lorenzo/pinky: the Inky email templating language to HTML. Part of https://php2rust.io. Source: https://github.com/php2rust/lorenzo--pinky-rs. Original: https://github.com/lorenzo/pinky"
 repository = "https://github.com/php2rust/lorenzo--pinky-rs"
 homepage = "https://www.php2rust.io/"
 readme = "README.md"
 keywords = ["php", "php2rust", "inky", "email", "html"]
+categories = ["template-engine", "email"]
 include = ["/src", "/README.md", "/LICENSE*", "/NOTICE*"]
 # The integration tests build as one binary (tests/main.rs) instead of one
 # per file: one link and one set of build artifacts.
