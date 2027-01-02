@@ -1,4 +1,18 @@
-//! Port of lorenzo/pinky: the Inky templating language to HTML.
+//! An unofficial Rust port of [lorenzo/pinky](https://github.com/lorenzo/pinky)
+//! 1.1.0: the Inky email templating language to HTML.
+//!
+//! ```
+//! use php2rs_lorenzo_pinky::{php_dom_html, transform_string};
+//!
+//! let document = transform_string(br##"<button href="#">Go</button>"##).expect("not empty");
+//! let html = php_dom_html::save_html(&document, false)?;
+//! assert!(String::from_utf8_lossy(&html).contains(r#"<table class="button">"#));
+//! # Ok::<(), Box<dyn std::error::Error>>(())
+//! ```
+//!
+//! The [list of differences from PHP][differences] is in the repository.
+//!
+//! [differences]: https://github.com/php2rust/lorenzo--pinky-rs/blob/main/docs/differences.md
 //!
 //! pinky loads the template with `DOMDocument::loadHTML()` (after
 //! `mb_encode_numericentity()`) and runs two XSL stylesheets over it with
