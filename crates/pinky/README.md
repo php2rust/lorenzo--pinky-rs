@@ -9,7 +9,7 @@ _php2rust is an independent project. It is not affiliated with, or endorsed by, 
 A port of [lorenzo/pinky](https://github.com/lorenzo/pinky) 1.1.0, the
 Inky templating language to HTML (library name `php2rs_lorenzo_pinky`).
 lorenzo/pinky is copyright (c) José Lorenzo Rodríguez, MIT
-([LICENSE-UPSTREAM](../../LICENSE-UPSTREAM)); the HTML parser and
+([LICENSE-UPSTREAM](LICENSE-UPSTREAM)); the HTML parser and
 serializer are the module `dom_html` of
 [php2rs-compatibility-tools](https://github.com/php2rust/compatibility-tools)
 (libxml2 2.9.14, MIT). Unofficial, not affiliated with or endorsed by Inky
